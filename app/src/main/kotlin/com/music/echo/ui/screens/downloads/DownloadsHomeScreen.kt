@@ -153,6 +153,8 @@ fun DownloadsHomeScreen(
                                             },
                                         ),
                                 )
+
+                                else -> {}
                             }
                         }
                     }

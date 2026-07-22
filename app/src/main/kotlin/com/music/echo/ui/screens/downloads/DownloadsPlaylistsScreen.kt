@@ -81,7 +81,7 @@ fun DownloadsPlaylistsScreen(
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     EmptyPlaceholder(
                         icon = R.drawable.queue_music,
-                        text = stringResource(R.string.playlist_empty),
+                        text = stringResource(R.string.library_playlist_empty),
                     )
                 }
             }
