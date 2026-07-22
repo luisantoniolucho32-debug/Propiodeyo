@@ -56,6 +56,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun DownloadsHomeScreen(
     navController: NavController,
+    onNavigateToTab: (DownloadsTab) -> Unit = {},
     songsViewModel: DownloadsSongsViewModel = hiltViewModel(),
     albumsViewModel: DownloadsAlbumsViewModel = hiltViewModel(),
 ) {
@@ -193,7 +194,7 @@ fun DownloadsHomeScreen(
         item(key = "recent_songs_title") {
             NavigationTitle(
                 title = "Canciones agregadas recientemente",
-                onClick = { navController.navigate("downloads/songs") },
+                onClick = { onNavigateToTab(DownloadsTab.SONGS) },
             )
         }
         item(key = "recent_songs_row") {
@@ -241,7 +242,7 @@ fun DownloadsHomeScreen(
         item(key = "recent_albums_title") {
             NavigationTitle(
                 title = "Álbumes escuchados recientemente",
-                onClick = { navController.navigate("downloads/albums") },
+                onClick = { onNavigateToTab(DownloadsTab.ALBUMS) },
             )
         }
         item(key = "recent_albums_row") {
