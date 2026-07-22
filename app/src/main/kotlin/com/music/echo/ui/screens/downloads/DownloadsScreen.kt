@@ -60,7 +60,10 @@ fun DownloadsScreen(navController: NavController) {
     CompositionLocalProvider(LocalPlayerAwareWindowInsets provides contentInsets) {
         Box(modifier = Modifier.fillMaxSize()) {
             when (selectedTab) {
-                DownloadsTab.HOME -> DownloadsHomeScreen(navController)
+                DownloadsTab.HOME -> DownloadsHomeScreen(
+                    navController = navController,
+                    onNavigateToTab = { selectedTab = it },
+                )
                 DownloadsTab.ALBUMS -> DownloadsAlbumsScreen(navController)
                 DownloadsTab.SONGS -> DownloadsSongsScreen(navController)
                 DownloadsTab.PLAYLISTS -> DownloadsPlaylistsScreen(navController)
